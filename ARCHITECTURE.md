@@ -9,7 +9,7 @@
 │  ┌────────────────────────────────────────────────────┐    │
 │  │                   HTML Pages                        │    │
 │  │  ┌──────────────┐  ┌──────────────┐  ┌──────────┐ │    │
-│  │  │ homepage.html│  │ blog.html    │  │ etc...   │ │    │
+│  │  │ index.html   │  │ blog.html    │  │ etc...   │ │    │
 │  │  │              │  │              │  │          │ │    │
 │  │  │ Placeholders:│  │ Placeholders:│  │          │ │    │
 │  │  │ • header-top │  │ • header-top │  │          │ │    │
@@ -35,7 +35,7 @@
 │  ┌────────────────────────────────────────────────────┐    │
 │  │                 CSS Styles                         │    │
 │  │  ┌──────────┐  ┌──────────────┐  ┌─────────────┐ │    │
-│  │  │ common   │  │ homepage.css │  │   blog.css  │ │    │
+│  │  │ common   │  │ index.css    │  │   blog.css  │ │    │
 │  │  │  .css    │  │              │  │             │ │    │
 │  │  │ Styles:  │  │ Styles:      │  │ Styles:     │ │    │
 │  │  │ • Colors │  │ • Hero       │  │ • Cards     │ │    │
@@ -51,7 +51,7 @@
 ### How a Page Loads:
 
 ```
-1. Browser requests homepage.html
+1. Browser requests index.html
          │
          ▼
 2. HTML loads with placeholders
@@ -66,7 +66,7 @@
          │
          ▼
 4. JavaScript runs:
-   IPFOComponents.insertComponents('homepage.html')
+   IPFOComponents.insertComponents('index.html')
          │
          ▼
 5. Components replace placeholders:
@@ -143,7 +143,7 @@ Blog Pages (blog.html, blog-article.html)
 
 ### Before (Old Way):
 ```
-homepage.html      (1000 lines including header/footer)
+index.html         (1000 lines including header/footer)
 contact.html       (1000 lines including header/footer)
 blog.html          (1000 lines including header/footer)
 project-catalogue  (1000 lines including header/footer)
@@ -155,7 +155,7 @@ project-catalogue  (1000 lines including header/footer)
 
 ### After (New Way):
 ```
-homepage.html      (100 lines - just content)
+index.html         (100 lines - just content)
 contact.html       (100 lines - just content)
 blog.html          (100 lines - just content)
 project-catalogue  (100 lines - just content)
@@ -184,11 +184,13 @@ CSS Architecture
 │   └── Responsive breakpoints
 │
 └── Page-specific CSS (Enhancement Layer)
-    ├── homepage.css (hero, sections)
+    ├── index.css (hero, sections)
     ├── contact.css (form styles)
     ├── blog.css (cards, filters)
     ├── blog-article.css (article layout)
-    └── project-catalogue.css (catalogue styles)
+    ├── project-catalogue.css (catalogue styles)
+    ├── privacy.css (privacy notice)
+    └── share.css (share / copy-link buttons)
 ```
 
 ## 📱 Responsive Behavior

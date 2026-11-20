@@ -1,31 +1,52 @@
-# IPFO Website - Refactored Codebase
+# IPFO Website
 
 ## 📁 Project Structure
 
 ```
-refactored-site/
+ipfo-website/
+├── .github/workflows/
+│   └── deploy-dev.yml        # Deploys the dev branch to GitHub Pages (preview)
+├── apps-script/              # Google Apps Script form backend (pasted into Apps Script, not run by the site)
+├── assets/
+│   ├── data/
+│   │   └── projects.json     # Projects in the current catalogue (used by the enquiry form)
+│   ├── favicons/
+│   ├── images/
+│   └── project-catalogue/
+│       ├── editions.json     # Catalogue editions (rendered by catalogue.js)
+│       ├── cover-missing.svg # Fallback cover
+│       └── <edition id>/     # cover + catalogue.pdf per edition (e.g. 2026-q4/)
 ├── css/
-│   ├── common.css          # Shared styles across all pages
-│   ├── homepage.css        # Homepage-specific styles
-│   ├── contact.css         # Contact page-specific styles
-│   ├── blog.css            # Blog listing page styles
-│   ├── blog-article.css    # Individual article page styles
-│   └── project-catalogue.css    # Individual article page styles
+│   ├── common.css            # Shared styles across all pages
+│   ├── index.css             # Homepage-specific styles
+│   ├── contact.css           # Contact page styles
+│   ├── blog.css              # Blog listing page styles
+│   ├── blog-article.css      # Individual article page styles
+│   ├── project-catalogue.css # Project catalogue page styles
+│   ├── privacy.css           # Privacy notice styles
+│   └── share.css             # Share / copy-link button styles
 ├── js/
-│   ├── config.js           # Form endpoint (Apps Script URL) + Turnstile site key
-│   ├── common.js           # Shared JavaScript functions (incl. form submission)
-│   ├── components.js       # Reusable HTML components
-│   ├── catalogue.js        # Project catalogue rendering (editions.json)
-│   ├── contact.js          # Enquiry form (project list, URL prefill)
-│   └── blog.js             # Blog functionality module
-├── homepage.html           # Main landing page
-├── contact-us.html         # Contact form page
-├── project-catalogue.html  # Project catalogue page (rendered from assets/project-catalogue/editions.json)
-├── privacy.html            # Privacy notice (legal sign-off 2026-11-13)
-├── apps-script/            # Google Apps Script form backend (pasted into Apps Script, not run by the site)
-├── blog.html               # Blog listing page
-├── blog-article.html       # Individual blog article page
-└── README.md               # This file
+│   ├── config.js             # Form endpoint (Apps Script URL) + Turnstile site key
+│   ├── components.js         # Reusable HTML components (header, nav, footer)
+│   ├── common.js             # Shared JavaScript functions (incl. form submission)
+│   ├── analytics.js          # Google Analytics 4 setup + custom events (IPFOAnalytics)
+│   ├── share.js              # Share / copy-link buttons (IPFOShare)
+│   ├── catalogue.js          # Project catalogue rendering (editions.json)
+│   ├── contact.js            # Enquiry form (project list, URL prefill)
+│   ├── blog.js               # Blog functionality module
+│   └── seo-config.js         # SEO metadata (not loaded by any page at the moment)
+├── index.html                # Homepage
+├── project-catalogue.html    # Project catalogue (rendered from assets/project-catalogue/editions.json)
+├── contact-us.html           # Contact form page
+├── blog.html                 # Blog listing page
+├── blog-article.html         # Individual blog article page
+├── privacy.html              # Privacy notice (legal sign-off 2026-11-13)
+├── robots.txt, sitemap.xml   # Search engine files
+├── site.webmanifest, favicon.ico
+├── README.md                 # This file
+├── ARCHITECTURE.md           # How the pieces fit together
+├── DEPLOYMENT.md             # How to deploy
+└── QUICK-START.md            # Short guide for common edits
 ```
 
 ## 🎯 Key Improvements
@@ -36,9 +57,10 @@ refactored-site/
   - Page-specific CSS files for unique page styles
   
 - **JavaScript**: Logic is organized into modules
-  - `common.js`: Shared functions (scroll effects, animations)
+  - `common.js`: Shared functions (scroll effects, animations, form submission)
   - `components.js`: Reusable HTML components
-  - `blog.js`: Blog-specific functionality
+  - `analytics.js` / `share.js`: GA4 tracking and share buttons
+  - `blog.js`, `catalogue.js`, `contact.js`: Page-specific functionality
 
 ### 2. **Reusable Components**
 The `components.js` file provides functions to generate:
@@ -83,7 +105,7 @@ Each HTML page follows this structure:
     <title>Page Title</title>
     
     <!-- External Libraries -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     
     <!-- Your Styles -->
     <link rel="stylesheet" href="css/common.css">      <!-- Always include -->
@@ -106,6 +128,7 @@ Each HTML page follows this structure:
     <!-- Scripts -->
     <script src="js/components.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/analytics.js"></script>
     <script>
         // Initialize components with current page
         IPFOComponents.insertComponents('your-page.html');
@@ -120,7 +143,7 @@ The placeholder `<div>` elements are replaced with actual HTML by JavaScript:
 
 ```javascript
 // In your page's script section
-IPFOComponents.insertComponents('homepage.html');
+IPFOComponents.insertComponents('index.html');
 ```
 
 This automatically:
@@ -140,7 +163,7 @@ This automatically:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Page - IPFO</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/new-page.css">
 </head>
@@ -165,6 +188,7 @@ This automatically:
     
     <script src="js/components.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/analytics.js"></script>
     <script>
         IPFOComponents.insertComponents('new-page.html');
     </script>
@@ -188,7 +212,7 @@ This automatically:
 **Step 3**: Add to navigation (in `js/components.js`)
 ```javascript
 const menuItems = [
-    { href: 'homepage.html', label: 'Home', icon: 'home' },
+    { href: 'index.html', label: 'Home', icon: 'home' },
     { href: 'new-page.html', label: 'New Page', icon: 'star' }, // Add this
     // ... other items
 ];
@@ -359,7 +383,7 @@ BlogModule.loadArticle();
 ## 📦 Dependencies
 
 ### External Libraries
-- **Font Awesome 6.0.0**: Icons
+- **Font Awesome 6.5.2**: Icons
 - **PapaParse 5.4.1**: CSV parsing for blog (only on blog pages)
 
 Both are loaded from CDN, no installation needed.
@@ -435,7 +459,7 @@ sed -i -E 's/\?v=[0-9]+"/?v=YYYYMMDD"/g' *.html
 
 ### For Traditional Web Hosting:
 1. Upload all files via FTP maintaining the folder structure
-2. Ensure the homepage is named `index.html` or `homepage.html`
+2. Keep the homepage as `index.html`
 3. Configure your server to serve static files
 
 ## 📞 Support

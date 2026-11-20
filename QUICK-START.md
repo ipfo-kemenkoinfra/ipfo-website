@@ -4,13 +4,13 @@
 
 ### Step 1: Open Your Files (30 seconds)
 ```
-📁 Open the refactored-site folder
+📁 Open the ipfo-website folder
    Look at the clean structure - beautiful, right?
 ```
 
 ### Step 2: View in Browser (1 minute)
 ```
-🌐 Double-click homepage.html
+🌐 Double-click index.html
    → Opens in your default browser
    → Everything should work perfectly!
 ```
@@ -67,7 +67,7 @@ Edit the HTML inside the return statement
 ```html
 📄 Create: new-page.html
 
-Copy homepage.html
+Copy privacy.html (a simple page)
 Change content between <section> tags
 Update: IPFOComponents.insertComponents('new-page.html')
 ```
@@ -84,8 +84,8 @@ Update: IPFOComponents.insertComponents('new-page.html')
 | Header/Footer | `js/components.js` | Functions at top |
 | Navigation Menu | `js/components.js` | menuItems array |
 | Contact Email | `js/components.js` | Multiple places |
-| Homepage Hero | `homepage.html` | Line ~30 |
-| Homepage Styles | `css/homepage.css` | Anywhere |
+| Homepage Hero | `index.html` | `hero` section |
+| Homepage Styles | `css/index.css` | Anywhere |
 | Contact Form | `contact-us.html` | Line ~50 |
 | Blog Settings | `js/blog.js` | Line 10 (SHEET_URL) |
 
@@ -162,13 +162,13 @@ Update: IPFOComponents.insertComponents('new-page.html')
 ### Open Files
 ```bash
 # Windows
-start homepage.html
+start index.html
 
 # Mac
-open homepage.html
+open index.html
 
 # Linux
-xdg-open homepage.html
+xdg-open index.html
 ```
 
 ### Edit Files
@@ -194,14 +194,14 @@ Any text editor works:
 ## 🎯 Key Files Explained
 
 ```
-📁 refactored-site/
-├── 📄 homepage.html          ← START HERE (main page)
+📁 ipfo-website/
+├── 📄 index.html             ← START HERE (homepage)
 ├── 📄 README.md              ← READ THIS (full documentation)
 ├── 📄 DEPLOYMENT.md          ← HOW TO DEPLOY online
 │
 ├── 📁 css/
 │   ├── 📄 common.css         ← CHANGE COLORS HERE
-│   └── 📄 homepage.css       ← Homepage-specific styles
+│   └── 📄 index.css          ← Homepage-specific styles
 │
 └── 📁 js/
     ├── 📄 components.js      ← EDIT HEADER/FOOTER HERE
