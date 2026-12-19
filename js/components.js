@@ -3,6 +3,10 @@
  * Creates reusable header and footer components
  */
 
+// Prefix for site-relative links. Pages in a subfolder (e.g. blog/) call
+// insertComponents('blog.html', '../') so nav, logo and footer links resolve.
+let componentBasePath = '';
+
 // ==========================================================================
 // Header Top Component
 // ==========================================================================
@@ -34,14 +38,14 @@ function createNavigation(activePage = '') {
 
     const desktopMenu = menuItems.map(item => `
         <li>
-            <a href="${item.href}" ${activePage === item.href ? 'class="active"' : ''}>
+            <a href="${componentBasePath}${item.href}" ${activePage === item.href ? 'class="active"' : ''}>
                 ${item.label}
             </a>
         </li>
     `).join('');
 
     const mobileMenu = menuItems.map(item => `
-        <a href="${item.href}" class="mobile-nav-item ${activePage === item.href ? 'active' : ''}">
+        <a href="${componentBasePath}${item.href}" class="mobile-nav-item ${activePage === item.href ? 'active' : ''}">
             <i class="fas fa-${item.icon}"></i>
             ${item.label === 'Project Catalogue' ? 'Projects' : item.label}
         </a>
@@ -53,7 +57,7 @@ function createNavigation(activePage = '') {
                 <div class="container">
                     <div class="nav-container">
                         <div class="logo">
-                            <img src="assets/images/ipfo-logo.png" alt="IPFO Logo">
+                            <img src="${componentBasePath}assets/images/ipfo-logo.png" alt="IPFO Logo">
                         </div>
                         <ul class="nav-menu">
                             ${desktopMenu}
@@ -106,7 +110,7 @@ function createFooter() {
                                 <i class="fas fa-phone"></i>
                                 +6285123332509
                             </a>
-                            <a href="privacy.html">
+                            <a href="${componentBasePath}privacy.html">
                                 <i class="fas fa-shield-halved"></i>
                                 Privacy notice
                             </a>
@@ -122,7 +126,9 @@ function createFooter() {
 // Insert Components into Page
 // ==========================================================================
 
-function insertComponents(activePage = '') {
+function insertComponents(activePage = '', basePath = '') {
+    componentBasePath = basePath;
+
     // Insert header top
     const headerTopPlaceholder = document.getElementById('header-top-placeholder');
     if (headerTopPlaceholder) {

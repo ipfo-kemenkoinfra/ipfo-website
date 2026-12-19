@@ -2,29 +2,18 @@
 
 ## 📦 Files to Deploy
 
-Make sure you have ALL these files and folders before deploying:
+Deploy **every file in the repository**, keeping the folder structure. The full layout is in
+[README.md](README.md#-project-structure). The site will not work without these in particular:
 
-```
-refactored-site/
-├── css/
-│   ├── common.css
-│   ├── homepage.css
-│   ├── contact.css
-│   ├── blog.css
-│   ├── blog-article.css
-│   └── project-catalogue.css
-├── js/
-│   ├── common.js
-│   ├── components.js
-│   └── blog.js
-├── homepage.html
-├── contact-us.html
-├── project-catalogue.html
-├── blog.html
-├── blog-article.html
-├── README.md
-└── DEPLOYMENT.md (this file)
-```
+- all `.html` pages (`index.html` is the homepage)
+- `css/`, `js/` and `assets/` (catalogue PDFs, `editions.json`, `projects.json`, images, favicons)
+- `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml`
+
+`apps-script/`, `.github/` and the `.md` files are not needed on the web server.
+
+> In this repository, pushing to `dev` deploys a preview to GitHub Pages automatically
+> (`.github/workflows/deploy-dev.yml`). Production (`main`) is deployed to
+> ipfo.kemenkoinfra.go.id separately.
 
 ## 🚀 Quick Deployment Steps
 
@@ -51,7 +40,7 @@ refactored-site/
    - Wait 2-3 minutes
 
 5. **Your site is live!**
-   - URL will be: `https://yourusername.github.io/ipfo-website/homepage.html`
+   - URL will be: `https://yourusername.github.io/ipfo-website/`
    - Share this link with others
 
 ### Option 2: Traditional Web Hosting (cPanel, FTP)
@@ -72,15 +61,14 @@ refactored-site/
    - Click "Quickconnect"
 
 3. **Upload files**:
-   - On the left (local): Navigate to your `refactored-site` folder
+   - On the left (local): Navigate to your `ipfo-website` folder
    - On the right (remote): Navigate to `public_html` or `www` folder
    - Select ALL files and folders from left side
    - Right-click → Upload
    - Wait for upload to complete
 
-4. **Set homepage**:
-   - Rename `homepage.html` to `index.html` (if required by your host)
-   - OR configure your hosting to use `homepage.html` as default
+4. **Check the homepage**:
+   - The homepage is `index.html`, which most hosts serve by default
 
 5. **Your site is live!**
    - Visit: `https://your-domain.com`
@@ -91,7 +79,7 @@ refactored-site/
 
 2. **Deploy**:
    - Click "Add new site" → "Deploy manually"
-   - Drag your entire `refactored-site` folder into the box
+   - Drag your entire `ipfo-website` folder into the box
    - Wait 30 seconds
 
 3. **Your site is live!**
@@ -114,7 +102,7 @@ After deploying, check these items:
 
 ### Problem: Pages show "404 Not Found"
 **Solution**: Check that file names match exactly (case-sensitive):
-- `homepage.html` (not `Homepage.html`)
+- `index.html` (not `Index.html`)
 - `css/common.css` (not `CSS/Common.css`)
 
 ### Problem: Styles not loading
