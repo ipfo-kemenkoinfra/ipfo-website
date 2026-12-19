@@ -5,16 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Primary Meta Tags - Will be updated dynamically by JavaScript -->
+    <!-- Fallback page. Published articles have static pages in blog/ (built by
+         scripts/build_blog.py) and this page forwards ?id=N to them. It only
+         renders articles that haven't been built yet, so it is kept out of search. -->
     <title>Article - IPFO Indonesia</title>
     <meta name="title" content="Article - IPFO Indonesia">
     <meta name="description" content="Read the latest insights on Indonesia infrastructure development from IPFO.">
     <meta name="keywords" content="Indonesia infrastructure, IPFO article, infrastructure insights, investment news">
     <meta name="author" content="Infrastructure Project Facilitation Office">
-    <meta name="robots" content="index, follow">
-
-    <!-- Canonical URL - Will be updated dynamically -->
-    <link rel="canonical" href="https://ipfo.kemenkoinfra.go.id/blog-article.html">
+    <meta name="robots" content="noindex, follow">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
@@ -55,9 +54,9 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/common.css?v=20261113d">
-    <link rel="stylesheet" href="css/blog-article.css?v=20261113d">
-    <link rel="stylesheet" href="css/share.css?v=20261113d">
+    <link rel="stylesheet" href="css/common.css?v=20261127">
+    <link rel="stylesheet" href="css/blog-article.css?v=20261127">
+    <link rel="stylesheet" href="css/share.css?v=20261127">
 </head>
 
 <body>
@@ -220,12 +219,12 @@
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-    <script src="js/config.js?v=20261113d"></script>
-    <script src="js/components.js?v=20261113d"></script>
-    <script src="js/common.js?v=20261113d"></script>
-    <script src="js/blog.js?v=20261113d"></script>
-    <script src="js/analytics.js?v=20261113d"></script>
-    <script src="js/share.js?v=20261113d"></script>
+    <script src="js/config.js?v=20261127"></script>
+    <script src="js/components.js?v=20261127"></script>
+    <script src="js/common.js?v=20261127"></script>
+    <script src="js/blog.js?v=20261127"></script>
+    <script src="js/analytics.js?v=20261127"></script>
+    <script src="js/share.js?v=20261127"></script>
     <script>
         // Initialize components
         IPFOComponents.insertComponents('blog-article.html');

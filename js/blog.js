@@ -9,6 +9,9 @@ const BlogModule = (function () {
     const CACHE_KEY = 'ipfo_blog_posts';
     const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
     const POSTS_PER_PAGE = 9;
+    // Static article pages built by scripts/build_blog.py (id -> blog/<id>-<slug>.html)
+    const ARTICLE_MAP_URL = 'assets/data/blog-articles.json';
+    let articlePaths = {};
 
     let allPosts = [];
     let displayedPosts = [];
@@ -47,6 +50,26 @@ const BlogModule = (function () {
     }
 
     // ==========================================================================
+    // Static article pages
+    // ==========================================================================
+
+    async function loadArticlePaths() {
+        try {
+            const response = await fetch(ARTICLE_MAP_URL, { cache: 'no-cache' });
+            if (!response.ok) return;
+            const data = await response.json();
+            (data.articles || []).forEach(a => { articlePaths[a.id] = a.path; });
+        } catch (error) {
+            // No map: fall back to blog-article.html?id=..., which still works
+        }
+    }
+
+    /** Static page if one has been built, otherwise the dynamic page */
+    function articleLink(id) {
+        return articlePaths[id] || `blog-article.html?id=${encodeURIComponent(id)}`;
+    }
+
+    // ==========================================================================
     // CSV Parsing
     // ==========================================================================
 
@@ -70,8 +93,7 @@ const BlogModule = (function () {
             category: row.Category?.trim() || 'General',
             author: row.Author?.trim() || 'IPFO Team',
             date: row.Date?.trim() || new Date().toISOString().split('T')[0],
-            image: row.Image?.trim() || 'https://placehold.co/400x250/1e40af/ffffff?text=IPFO',
-            link: `blog-article.html?id=${row.ID?.trim()}`
+            image: row.Image?.trim() || 'https://placehold.co/400x250/1e40af/ffffff?text=IPFO'
         })).filter(post => post.id);
 
         // Sort by date (newest first)
@@ -88,6 +110,8 @@ const BlogModule = (function () {
         const loadingState = document.getElementById('loadingState');
         const blogGrid = document.getElementById('blogGrid');
         const emptyState = document.getElementById('emptyState');
+
+        await loadArticlePaths();
 
         // Try to load from cache first
         const cached = getCachedData();
@@ -197,7 +221,8 @@ const BlogModule = (function () {
     function createBlogCard(post) {
         const card = document.createElement('div');
         card.className = 'blog-card';
-        card.onclick = () => window.location.href = post.link;
+        const link = articleLink(post.id);
+        card.onclick = () => window.location.href = link;
 
         const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
             year: 'numeric',
@@ -217,7 +242,7 @@ const BlogModule = (function () {
                 </div>
                 <h3 class="blog-title">${post.title}</h3>
                 <p class="blog-excerpt">${post.excerpt}</p>
-                <a href="${post.link}" class="read-more" onclick="event.stopPropagation()">
+                <a href="${link}" class="read-more" onclick="event.stopPropagation()">
                     Read More <i class="fas fa-arrow-right"></i>
                 </a>
                 <div class="blog-author">
@@ -387,6 +412,13 @@ const BlogModule = (function () {
             return;
         }
 
+        // Old links (blog-article.html?id=N): go to the static page if it exists
+        await loadArticlePaths();
+        if (articlePaths[articleId]) {
+            window.location.replace(articlePaths[articleId] + window.location.hash);
+            return;
+        }
+
         const loadingState = document.getElementById('loadingState');
         const articleContainer = document.getElementById('articleContainer');
         const errorState = document.getElementById('errorState');
@@ -498,9 +530,9 @@ const BlogModule = (function () {
         grid.innerHTML = '';
 
         related.forEach(post => {
-            const card = document.createElement('div');
+            const card = document.createElement('a');
             card.className = 'related-card';
-            card.onclick = () => window.location.href = `blog-article.html?id=${post.id}`;
+            card.href = articleLink(post.id);
 
             card.innerHTML = `
                 <img src="${post.image}" alt="${post.title}" 

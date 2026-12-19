@@ -7,9 +7,15 @@ ipfo-website/
 ├── .github/workflows/
 │   └── deploy-dev.yml        # Deploys the dev branch to GitHub Pages (preview)
 ├── apps-script/              # Google Apps Script form backend (pasted into Apps Script, not run by the site)
+├── blog/                     # Generated article pages, one per article (scripts/build_blog.py)
+├── scripts/
+│   ├── build_blog.py         # Builds blog/ pages + sitemap entries from the blog Google Sheet
+│   └── templates/
+│       └── blog-article.html # Template for the generated article pages
 ├── assets/
 │   ├── data/
-│   │   └── projects.json     # Projects in the current catalogue (used by the enquiry form)
+│   │   ├── projects.json     # Projects in the current catalogue (used by the enquiry form)
+│   │   └── blog-articles.json # Generated: article id -> blog/ page (scripts/build_blog.py)
 │   ├── favicons/
 │   ├── images/
 │   └── project-catalogue/
@@ -39,7 +45,7 @@ ipfo-website/
 ├── project-catalogue.html    # Project catalogue (rendered from assets/project-catalogue/editions.json)
 ├── contact-us.html           # Contact form page
 ├── blog.html                 # Blog listing page
-├── blog-article.html         # Individual blog article page
+├── blog-article.html         # Forwards old ?id= links to blog/; shows not-yet-built articles (noindex)
 ├── privacy.html              # Privacy notice (legal sign-off 2026-11-13)
 ├── robots.txt, sitemap.xml   # Search engine files
 ├── site.webmanifest, favicon.ico
@@ -388,6 +394,33 @@ BlogModule.loadArticle();
 
 Both are loaded from CDN, no installation needed.
 
+## 📰 Publishing a blog article
+
+Articles are written in the blog Google Sheet (the published CSV URL is `SHEET_URL` in `js/blog.js`).
+For Google to index an article, it needs its own static page, so **after adding or editing an
+article in the sheet**, run:
+
+```bash
+python scripts/build_blog.py
+```
+
+This (re)writes `blog/<id>-<slug>.html` for every article, `assets/data/blog-articles.json`, and the
+article entries in `sitemap.xml`, and deletes pages for articles removed from the sheet. Commit the
+results and release as usual. Only Python 3.8+ is needed, no packages.
+
+- An article's URL is fixed the first time its page is built. Renaming it in the sheet later does not
+  change the URL, so shared links keep working.
+- `ID` must be a number and unique. `Date` is `M/D/YYYY` (the sheet's format) or `YYYY-MM-DD`.
+- `Content` is HTML and is published as written.
+- Until the script is run, a new article still appears on `blog.html` and opens through
+  `blog-article.html?id=N`, but that page is `noindex`, so Google will not list it.
+- Old `blog-article.html?id=N` links forward to the static page automatically.
+- To change the article page layout, edit `scripts/templates/blog-article.html` (not the files in
+  `blog/`, which are overwritten) and run the script.
+
+After a release with new articles, ask Google to index them: Search Console → URL Inspection → paste the
+article URL → **Request indexing**. The sitemap also lets Google find them on its own, more slowly.
+
 ## 📚 Publishing a new catalogue edition
 
 `project-catalogue.html` is rendered by `js/catalogue.js` from
@@ -442,13 +475,15 @@ Previous editions are sorted newest first (by `releaseDate`, falling back to `id
 
 The production server sends no `Cache-Control` header, so browsers can keep old CSS/JS for days.
 Every page links its CSS/JS with a version tag, e.g. `css/common.css?v=20261113`.
-When a release changes any CSS or JS file, bump the tag in all pages at once:
+When a release changes any CSS or JS file, bump the tag in all pages at once, then rebuild the blog
+pages (they copy the tag from `blog.html`):
 
 ```bash
-sed -i -E 's/\?v=[0-9]+"/?v=YYYYMMDD"/g' *.html
+sed -i -E 's/\?v=[0-9a-z]+"/?v=YYYYMMDD"/g' *.html
+python scripts/build_blog.py
 ```
 
-`editions.json` and `projects.json` are fetched with `cache: 'no-cache'`, so they need no tag.
+`editions.json`, `projects.json` and `blog-articles.json` are fetched with `cache: 'no-cache'`, so they need no tag.
 
 ## 🚢 Deployment
 

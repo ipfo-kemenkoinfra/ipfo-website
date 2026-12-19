@@ -214,7 +214,7 @@ const IPFOShare = (function() {
      */
     function getContentType() {
         const path = window.location.pathname;
-        if (path.includes('blog-article')) return 'article';
+        if (path.includes('blog-article') || path.includes('/blog/')) return 'article';
         if (path.includes('blog')) return 'blog';
         if (path.includes('project-catalogue')) return 'catalogue';
         if (path.includes('contact')) return 'contact';
@@ -226,7 +226,8 @@ const IPFOShare = (function() {
      */
     function getContentId() {
         const params = new URLSearchParams(window.location.search);
-        return params.get('id') || window.location.pathname;
+        // Static article pages (blog/*.html) carry their id on <body data-article-id>
+        return params.get('id') || document.body.dataset.articleId || window.location.pathname;
     }
     
     /**
